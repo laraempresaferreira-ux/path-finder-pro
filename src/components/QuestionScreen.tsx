@@ -27,9 +27,11 @@ const QuestionScreen = ({ question, total, onAnswer }: QuestionScreenProps) => {
         style={{ backgroundImage: `url(${quizBg})` }}
       />
       <div className="absolute inset-0 bg-background/80" />
-      <ProgressBar current={question.id} total={total} />
+      <div className="relative z-10">
+        <ProgressBar current={question.id} total={total} />
+      </div>
 
-      <div className="flex-1 flex flex-col justify-center px-6 pb-12 max-w-lg mx-auto w-full">
+      <div className="flex-1 flex flex-col justify-center px-6 pb-12 max-w-lg mx-auto w-full relative z-10">
         <h2 className="text-xl sm:text-2xl font-bold mb-8 text-center leading-snug">
           {question.question}
         </h2>
