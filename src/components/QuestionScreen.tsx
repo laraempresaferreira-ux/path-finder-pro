@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Question } from "@/data/quizData";
 import ProgressBar from "./ProgressBar";
 import quizBg from "@/assets/quiz-bg.jpg";
+import logo from "@/assets/logo.png";
 
 interface QuestionScreenProps {
   question: Question;
@@ -27,6 +28,12 @@ const QuestionScreen = ({ question, total, onAnswer }: QuestionScreenProps) => {
         style={{ backgroundImage: `url(${quizBg})` }}
       />
       <div className="absolute inset-0 bg-background/70" />
+
+      {/* Brand */}
+      <div className="relative z-10 pt-4 flex justify-center">
+        <img src={logo} alt="MoneyPath" width={60} height={60} loading="lazy" />
+      </div>
+
       <div className="relative z-10">
         <ProgressBar current={question.id} total={total} />
       </div>
