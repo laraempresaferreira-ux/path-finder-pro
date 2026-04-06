@@ -9,10 +9,10 @@ const LandingScreen = ({ onStart }: LandingScreenProps) => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center animate-fade-in relative overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-20"
+        className="absolute inset-0 bg-cover bg-center opacity-30"
         style={{ backgroundImage: `url(${landingBg})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/60" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/40" />
       <div className="mb-8 relative z-10">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-sm text-muted-foreground mb-8">
           <Sparkles className="w-4 h-4 text-primary" />
