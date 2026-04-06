@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Question } from "@/data/quizData";
 import ProgressBar from "./ProgressBar";
+import quizBg from "@/assets/quiz-bg.png";
 
 interface QuestionScreenProps {
   question: Question;
@@ -20,10 +21,17 @@ const QuestionScreen = ({ question, total, onAnswer }: QuestionScreenProps) => {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col ${exiting ? "animate-fade-out" : "animate-fade-in"}`}>
-      <ProgressBar current={question.id} total={total} />
+    <div className={`min-h-screen flex flex-col relative overflow-hidden ${exiting ? "animate-fade-out" : "animate-fade-in"}`}>
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: `url(${quizBg})` }}
+      />
+      <div className="absolute inset-0 bg-background/80" />
+      <div className="relative z-10">
+        <ProgressBar current={question.id} total={total} />
+      </div>
 
-      <div className="flex-1 flex flex-col justify-center px-6 pb-12 max-w-lg mx-auto w-full">
+      <div className="flex-1 flex flex-col justify-center px-6 pb-12 max-w-lg mx-auto w-full relative z-10">
         <h2 className="text-xl sm:text-2xl font-bold mb-8 text-center leading-snug">
           {question.question}
         </h2>
