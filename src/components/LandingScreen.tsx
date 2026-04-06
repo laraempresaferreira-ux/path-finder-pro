@@ -1,0 +1,40 @@
+import { Sparkles } from "lucide-react";
+
+interface LandingScreenProps {
+  onStart: () => void;
+}
+
+const LandingScreen = ({ onStart }: LandingScreenProps) => {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center animate-fade-in">
+      <div className="mb-8">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-sm text-muted-foreground mb-8">
+          <Sparkles className="w-4 h-4 text-primary" />
+          <span>Free Quiz · 2 minutes</span>
+        </div>
+      </div>
+
+      <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-4 max-w-md">
+        Find the Best Way for{" "}
+        <span className="gold-gradient-text">You</span> to Make Money Online
+      </h1>
+
+      <p className="text-muted-foreground text-base sm:text-lg mb-10 max-w-sm">
+        Answer a few quick questions and discover your best path to online income in 2026.
+      </p>
+
+      <button
+        onClick={onStart}
+        className="gold-gradient-bg text-primary-foreground font-semibold text-lg px-10 py-4 rounded-xl animate-pulse-gold hover:opacity-90 transition-opacity"
+      >
+        Start Quiz →
+      </button>
+
+      <p className="text-muted-foreground text-xs mt-6">
+        Thousands of people are starting online every day
+      </p>
+    </div>
+  );
+};
+
+export default LandingScreen;
