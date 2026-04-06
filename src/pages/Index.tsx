@@ -1,16 +1,54 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState, useCallback } from "react";
+import LandingScreen from "@/components/LandingScreen";
+import QuestionScreen from "@/components/QuestionScreen";
+import LoadingScreen from "@/components/LoadingScreen";
+import ResultScreen from "@/components/ResultScreen";
+import { questions, resultPaths, calculateResult } from "@/data/quizData";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+type Stage = "landing" | "quiz" | "loading" | "result";
+
+const Index = () => {
+  const [stage, setStage] = useState<Stage>("landing");
+  const [currentQ, setCurrentQ] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, string>>({});
+
+  const handleStart = () => setStage("quiz");
+
+  const handleAnswer = useCallback(
+    (answer: string) => {
+      const question = questions[currentQ];
+      const newAnswers = { ...answers, [question.id]: answer };
+      setAnswers(newAnswers);
+
+      if (currentQ < questions.length - 1) {
+        setCurrentQ((prev) => prev + 1);
+      } else {
+        setStage("loading");
+      }
+    },
+    [currentQ, answers]
+  );
+
+  const handleLoadingComplete = useCallback(() => setStage("result"), []);
+
+  const resultKey = calculateResult(answers);
+  const result = resultPaths[resultKey];
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
+    <>
+      {stage === "landing" && <LandingScreen onStart={handleStart} />}
+      {stage === "quiz" && (
+        <QuestionScreen
+          key={currentQ}
+          question={questions[currentQ]}
+          total={questions.length}
+          onAnswer={handleAnswer}
+        />
+      )}
+      {stage === "loading" && <LoadingScreen onComplete={handleLoadingComplete} />}
+      {stage === "result" && <ResultScreen result={result} />}
+    </>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
