@@ -26,7 +26,7 @@ const QuestionScreen = ({ question, total, onAnswer }: QuestionScreenProps) => {
         className="absolute inset-0 bg-cover bg-center opacity-10"
         style={{ backgroundImage: `url(${quizBg})` }}
       />
-      <div className="absolute inset-0 bg-background/80" />
+      <div className="absolute inset-0 bg-background/70" />
       <div className="relative z-10">
         <ProgressBar current={question.id} total={total} />
       </div>
