@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Question } from "@/data/quizData";
 import ProgressBar from "./ProgressBar";
-import quizBg from "@/assets/quiz-bg.png";
+import quizBg from "@/assets/quiz-bg.jpg";
 
 interface QuestionScreenProps {
   question: Question;
